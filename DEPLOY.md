@@ -52,9 +52,10 @@ firebase deploy --only hosting
 Hosting URL: https://<project-id>.web.app
 ```
 
-## 4. ऑटो-डिप्लॉय (GitHub Actions)
+## 4. ऑटो-डिप्लॉय (GitHub Actions) — वैकल्पिक
 
-`main` ब्रांच पर हर push पर अपने आप डिप्लॉय हो — इसके लिए तीन secrets जोड़ें।
+वर्कफ़्लो फ़ाइल `.github/workflows/deploy.yml` पहले से मौजूद है, पर अभी **manual** है।
+`main` पर हर push से अपने आप डिप्लॉय करने के लिए:
 
 ### 4.1 सर्विस अकाउंट बनाएँ
 
@@ -64,21 +65,28 @@ Hosting URL: https://<project-id>.web.app
 
 > यह JSON किसी को न दें और Git में कभी न डालें।
 
-### 4.2 GitHub में secrets जोड़ें
+### 4.2 GitHub में secret जोड़ें
 
 Repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
 
 | Secret नाम | मान |
 | --- | --- |
 | `FIREBASE_SERVICE_ACCOUNT` | सर्विस अकाउंट JSON फ़ाइल का पूरा टेक्स्ट |
-| `FIREBASE_PROJECT_ID` | आपका Firebase project ID |
-| `VITE_FIREBASE_*` | Firebase web app config (वैकल्पिक) |
 
-### 4.3 ट्रिगर करें
+### 4.3 push ट्रिगर चालू करें
 
-`main` पर push करें या Actions टैब → *Deploy to Firebase Hosting* → **Run workflow**।
+`.github/workflows/deploy.yml` में `on:` के नीचे वाली टिप्पणी हटाएँ:
 
-वर्कफ़्लो फ़ाइल: `.github/workflows/deploy.yml`
+```yaml
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+```
+
+फिर commit और push करें। अगली बार से हर push पर साइट अपने आप अपडेट होगी।
+तुरंत चलाना हो तो Actions टैब → *Deploy to Firebase Hosting* → **Run workflow**।
+
 
 ## 5. कस्टम डोमेन (वैकल्पिक)
 
