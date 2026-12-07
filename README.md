@@ -1,5 +1,7 @@
 # पटना प्रॉपर्टी बाज़ार · Patna Property Bazar
 
+**🔴 लाइव:** [patnaproperty-3aaf2.web.app](https://patnaproperty-3aaf2.web.app)
+
 बिहार का प्रीमियम प्रॉपर्टी प्लेटफ़ॉर्म — 99acres जैसी सुविधाओं के साथ, पूरी तरह हिंदी (देवनागरी) में।
 
 A premium property portal for Bihar, built with React + Vite. Buy and rent sections, five property categories, smart filters, shortlisting, enquiries, reviews, price insights and an EMI calculator.
