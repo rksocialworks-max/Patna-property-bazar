@@ -1,0 +1,19 @@
+{
+  "name": "पटना प्रॉपर्टी बाज़ार",
+  "short_name": "प्रॉपर्टी बाज़ार",
+  "description": "बिहार का प्रीमियम प्रॉपर्टी प्लेटफ़ॉर्म — अपार्टमेंट, भूखंड, विला, मकान और व्यावसायिक स्थान।",
+  "lang": "hi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffdf9",
+  "theme_color": "#0a2b26",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

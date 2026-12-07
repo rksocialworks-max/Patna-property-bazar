@@ -76,12 +76,19 @@ VITE_FIREBASE_APP_ID=
 ## 📁 फ़ोल्डर संरचना
 
 ```
-├── index.html            # मेटा, SEO, JSON-LD
-├── firebase.json         # Hosting कॉन्फ़िग
+├── index.html            # मेटा, SEO, JSON-LD, noscript
+├── firebase.json         # Hosting कॉन्फ़िग + सुरक्षा व कैश हेडर
+├── public/
+│   ├── robots.txt        # क्रॉलर निर्देश
+│   ├── sitemap.xml       # साइटमैप
+│   ├── manifest.webmanifest
+│   └── favicon.svg
 ├── src/
-│   ├── App.jsx           # सारे कंपोनेंट + डेमो डेटा
+│   ├── App.jsx           # पेज संरचना और व्यवहार
 │   ├── style.css         # प्रीमियम थीम
-│   ├── firebase.js       # वैकल्पिक Firebase init
+│   ├── data.js           # सैंपल डेटा और साझा हेल्पर
+│   ├── firebase.js       # वैकल्पिक, लेज़ी-लोड Firebase
+│   ├── components/       # Modal, PropertyCard, FilterBar, ErrorBoundary
 │   └── main.jsx
 └── README-HINDI.md       # विस्तृत हिंदी गाइड
 ```

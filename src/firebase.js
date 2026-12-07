@@ -1,7 +1,5 @@
-import { initializeApp } from 'firebase/app'
-import { getFirestore } from 'firebase/firestore'
-import { getAuth } from 'firebase/auth'
-import { getStorage } from 'firebase/storage'
+// Firebase पूरी तरह वैकल्पिक है। SDK तभी लोड होता है जब .env में कॉन्फ़िग मौजूद हो,
+// इसलिए डेमो मोड में बंडल हल्का रहता है और कोई अनचाही नेटवर्क रिक्वेस्ट नहीं जाती।
 
 const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -11,9 +9,28 @@ const config = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 }
-const configured = Boolean(config.apiKey && config.projectId && config.appId)
-const app = configured ? initializeApp(config) : null
-export const db = app ? getFirestore(app) : null
-export const auth = app ? getAuth(app) : null
-export const storage = app ? getStorage(app) : null
-export const firebaseConfigured = configured
+
+export const firebaseConfigured = Boolean(config.apiKey && config.projectId && config.appId)
+
+let pending = null
+
+export function loadFirebase() {
+  if (!firebaseConfigured) return Promise.resolve(null)
+  if (!pending) {
+    pending = Promise.all([
+      import('firebase/app'),
+      import('firebase/firestore'),
+      import('firebase/auth'),
+      import('firebase/storage')
+    ]).then(([appMod, firestore, auth, storage]) => {
+      const app = appMod.initializeApp(config)
+      return {
+        app,
+        db: firestore.getFirestore(app),
+        auth: auth.getAuth(app),
+        storage: storage.getStorage(app)
+      }
+    })
+  }
+  return pending
+}

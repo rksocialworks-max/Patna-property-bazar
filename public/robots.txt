@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://patnaproperty-3aaf2.web.app/sitemap.xml
