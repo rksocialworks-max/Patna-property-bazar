@@ -1,6 +1,6 @@
 // केंद्रीय डेटा और फ़ॉर्मेटिंग हेल्पर — UI से अलग रखे गए हैं ताकि रखरखाव आसान हो।
 
-export const SITE_URL = 'https://patnaproperty-3aaf2.web.app'
+export const SITE_URL = 'https://patnapropertybazar.in'
 
 export const contact = {
   phone: '+91 90000 00000',

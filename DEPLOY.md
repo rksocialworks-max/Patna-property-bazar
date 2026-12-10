@@ -2,7 +2,7 @@
 
 यह गाइड बताती है कि इस प्रोजेक्ट को GitHub पर कैसे रखें और Firebase पर लाइव कैसे करें।
 प्रोजेक्ट पहले से जुड़ा हुआ है: Firebase `patnaproperty-3aaf2`, GitHub
-`rksocialworks-max/Patna-property-bazar`, लाइव साइट https://patnaproperty-3aaf2.web.app
+`rksocialworks-max/Patna-property-bazar`, लाइव साइट https://patnapropertybazar.in
 
 ---
 
