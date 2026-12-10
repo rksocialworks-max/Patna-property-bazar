@@ -26,7 +26,7 @@ export default function PropertyCard({ p, saved, onSave, onEnquire, onPhoto, onD
           {p.featured && <span className="badge featured"><Sparkles size={12} aria-hidden="true" /> विशेष</span>}
           {p.verified
             ? <span className="badge verified"><BadgeCheck size={12} aria-hidden="true" /> सत्यापित</span>
-            : <span className="badge pending">समीक्षा में</span>}
+            : <span className="badge neutral">नई सूची</span>}
         </div>
         <button
           type="button"

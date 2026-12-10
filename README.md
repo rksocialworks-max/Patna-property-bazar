@@ -28,8 +28,8 @@ A premium property portal for Bihar, built with React + Vite. Buy and rent secti
 
 - **React 18** + **Vite 6**
 - **lucide-react** आइकन
-- **Firebase SDK** (Auth / Firestore / Storage) — वैकल्पिक, `.env` से सक्रिय होता है
-- **localStorage** डेमो डेटा स्टोर
+- **Firebase** — Email/Password Auth, Firestore (लाइव सूचियाँ/समीक्षाएँ/पूछताछ), admin मॉडरेशन
+- **localStorage** — केवल पसंदीदा (बिना लॉगिन भी)
 
 ## 🚀 लोकल पर चलाएँ
 
@@ -58,9 +58,17 @@ npm run deploy            # build + deploy
 
 `firebase.json` में `public: "dist"` और SPA rewrite पहले से सेट है।
 
-## 🔐 पर्यावरण चर (.env)
+## 🔐 Firebase बैकएंड
 
-`.env.example` की प्रतिलिपि बनाकर `.env` नाम दें:
+साइट सीधे Firebase से जुड़ी है (project `patnaproperty-3aaf2`)।
+
+- **लॉगिन**: ईमेल/पासवर्ड (साइनअप, लॉगिन, पासवर्ड रीसेट)
+- **सूचियाँ/समीक्षाएँ**: नई सामग्री `pending` रहती है; admin स्वीकृति पर सार्वजनिक
+- **पूछताछ**: Firestore में सुरक्षित, केवल admin देख सकता है
+- **मॉडरेशन**: admin खाते के हेडर में "मॉडरेशन" बटन
+- **Collections**: `ppb_listings`, `ppb_reviews`, `ppb_enquiries` (पुराने `properties`/`reviews` अछूते)
+
+Web config `src/firebase.js` में सार्वजनिक fallback के रूप में है; चाहें तो `.env` से override करें।
 
 ```env
 VITE_FIREBASE_API_KEY=
@@ -71,13 +79,16 @@ VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
 ```
 
-> `.env` को कभी Git में अपलोड न करें। Firebase वेब कॉन्फ़िग सार्वजनिक होती है — असली सुरक्षा Firestore Rules और Auth से आती है।
+> `.env` को कभी Git में अपलोड न करें। Firebase वेब कॉन्फ़िग सार्वजनिक होती है — असली सुरक्षा `firestore.rules` और Auth से आती है।
 
 ## 📁 फ़ोल्डर संरचना
 
 ```
 ├── index.html            # मेटा, SEO, JSON-LD, noscript
-├── firebase.json         # Hosting कॉन्फ़िग + सुरक्षा व कैश हेडर
+├── firebase.json         # Hosting + Firestore rules/indexes कॉन्फ़िग
+├── firestore.rules       # सुरक्षा नियम (पुराने + ppb_* collections)
+├── firestore.indexes.json
+├── scripts/              # सीड और सफ़ाई स्क्रिप्ट
 ├── public/
 │   ├── robots.txt        # क्रॉलर निर्देश
 │   ├── sitemap.xml       # साइटमैप
@@ -85,23 +96,20 @@ VITE_FIREBASE_APP_ID=
 │   └── favicon.svg
 ├── src/
 │   ├── App.jsx           # पेज संरचना और व्यवहार
+│   ├── backend.js        # Firebase Auth/Firestore सेवा परत
 │   ├── style.css         # प्रीमियम थीम
 │   ├── data.js           # सैंपल डेटा और साझा हेल्पर
-│   ├── firebase.js       # वैकल्पिक, लेज़ी-लोड Firebase
+│   ├── firebase.js       # लेज़ी-लोड Firebase कॉन्फ़िग
 │   ├── components/       # Modal, PropertyCard, FilterBar, ErrorBoundary
 │   └── main.jsx
 └── README-HINDI.md       # विस्तृत हिंदी गाइड
 ```
 
-## ⚠️ डेमो मोड की सीमाएँ
+## ⚠️ आगे के विकल्प
 
-अभी सूचियाँ, समीक्षाएँ, पसंदीदा और पूछताछ ब्राउज़र के `localStorage` में सहेजी जाती हैं। लाइव लॉन्च से पहले आवश्यक:
-
-- Firebase Authentication + भूमिका-आधारित पहुँच
-- Firestore में सूचियाँ और समीक्षाएँ
-- Firebase Storage में चित्र अपलोड
-- व्यवस्थापक मॉडरेशन पैनल
-- Firestore और Storage सुरक्षा नियम
+- Firebase Storage में चित्र अपलोड (अभी चित्र लिंक से)
+- WhatsApp/SMS सूचनाएँ
+- Google लॉगिन (IdP अभी सक्षम नहीं)
 
 ## 📄 लाइसेंस
 
